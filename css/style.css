@@ -997,7 +997,7 @@ footer p {
     display: flex;
     align-items: center;
     gap: 11px;
-    margin-top: 20em;
+    margin-top: 21.8em;
     padding: 14px 10px;
     border-top: 1px solid #ffffff20;
 }
@@ -1101,6 +1101,10 @@ footer p {
 
 .reverter-barra {
     animation: sairBarraLateral 0.8s ease-in forwards;
+}
+
+.catalogo-filmes article.desativar {
+    display: none;
 }
 
 

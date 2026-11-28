@@ -17,7 +17,6 @@ for (let botaoClicado of botoesSelecao) {
             .then(dadosCompletos => {
                 alterarHorientacao(dadosCompletos);
                 alterarImagem(dadosCompletos);
-
             });
 
     });
@@ -28,8 +27,10 @@ function alterarHorientacao(dads) {
 
     if (botoesSelecao[1].classList.contains('selecionado')) {
         areaFilmes.classList.add('controle-grid');
-        for (let i = 2; i < cards.length; i++) {
-            cards[i].classList.add('horizontal');
+        for (let card of cards) {
+            if (card.classList.contains('card-new-film')) continue;
+
+            card.classList.add('horizontal');
         };
 
         for (let dadosDoJson of dads) {
@@ -37,14 +38,19 @@ function alterarHorientacao(dads) {
         }
     } else {
         areaFilmes.classList.remove('controle-grid');
-        for (let i = 2; i < cards.length; i++) {
-            cards[i].classList.remove('horizontal');
+        for (let card of cards) {
+            if (card.classList.contains('card-new-film')) continue;
+
+            card.classList.remove('horizontal');
         };
 
         for (let dadosDoJson of dads) {
             dadosDoJson.modoHorizontal = false;
         };
     }
+    console.log('Orientação alterada');
+    console.log(typeof filtrar);
+    filtrar();
 };
 
 function alterarImagem() {
@@ -54,7 +60,7 @@ function alterarImagem() {
         const card = cards[i];
         const imagem = card.querySelector('.filme-poster img');
 
-        if (i < 2) {
+        if (card.classList.contains('card-new-film')) {
             continue;
         }
 
