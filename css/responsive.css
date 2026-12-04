@@ -176,6 +176,7 @@
        O padding-right reserva o espaço do botão de tema + avatar, que estão
        "soltos" (position: absolute) no canto da página. */
     main .informacoes-form {
+        transform: translateY(-10px);
         display: flex;
         align-items: center;
         justify-content: space-between;

@@ -94,6 +94,10 @@ html {
     scroll-behavior: smooth;
 }
 
+html::-webkit-scrollbar {
+    display: none;
+}
+
 body {
     background-color: var(--fundo-principal);
     color: var(--letras);
@@ -142,7 +146,8 @@ button,
 .identificador,
 .item,
 .controle,
-.sair {
+.sair,
+#adicionar {
     -webkit-tap-highlight-color: transparent;
     cursor: pointer;
 }
@@ -320,7 +325,7 @@ button,
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.699);
-    z-index: 9998;
+    z-index: 9997;
     backdrop-filter: blur(6px);
 }
 
@@ -328,6 +333,230 @@ body.bloquear-scroll {
     overflow: hidden;
 }
 
+
+
+
+/* ÁREA DE ADICIONAR FILMES */
+
+.adicionar-film {
+    background-image: linear-gradient(58deg, #192233, #263653 50%, #192233);
+
+    width: 88vw;
+    max-width: 480px;
+    max-height: 90dvh;
+    overflow-y: auto;
+
+    border: 1px solid #34435f;
+    border-radius: var(--radius-base);
+
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9998;
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+.infomacoes-filme {
+    padding: 25px 20px;
+    position: relative;
+}
+
+/* BOTÃO FECHAR */
+
+.sair-add {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+
+    background: transparent;
+    border: none;
+
+    color: #9aabd0;
+    font-size: 18px;
+
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.sair-add:hover {
+    color: #ffffff;
+}
+
+/* TÍTULO */
+
+.infomacoes-filme h2 {
+    color: #F3F4F9;
+    font-size: 21px;
+    font-weight: 600;
+
+    margin: 5px 30px 28px 0;
+}
+
+/* FORMULÁRIO */
+
+.fomulario-film {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.fomulario-film label {
+    color: #c5d0e8;
+    font-size: 14px;
+    font-weight: 500;
+    margin-top: 8px;
+}
+
+/* INPUTS E SELECT */
+
+.fomulario-film input,
+.fomulario-film select {
+    width: 100%;
+    height: 46px;
+    box-sizing: border-box;
+
+    background-color: #111927;
+    color: #F3F4F9;
+
+    border: 1px solid #34435f;
+    border-radius: 10px;
+
+    padding: 0 13px;
+    outline: none;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.fomulario-film input:focus,
+.fomulario-film select:focus {
+    border-color: #6776F7;
+    box-shadow: 0 0 0 3px #6776f726;
+}
+
+.fomulario-film input::placeholder {
+    color: #7589B2;
+}
+
+.fomulario-film select {
+    cursor: pointer;
+}
+
+/* ESCOLHA DO STATUS */
+
+.escolha-estado-film {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.filme-assistido,
+.filme-nao-assistido {
+    flex: 1;
+    min-height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+    cursor: pointer;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.filme-assistido {
+    background-color: #123e37;
+    border: 1px solid #168b70;
+    color: #54d6ad;
+}
+
+.filme-nao-assistido {
+    background-color: #40232d;
+    border: 1px solid #a83b50;
+    color: #ff7184;
+}
+
+.filme-assistido p,
+.filme-nao-assistido p {
+    margin: 0;
+}
+
+.filme-assistido:hover {
+    background-color: #195346;
+}
+
+.filme-nao-assistido:hover {
+    background-color: #572b39;
+}
+
+
+/* STATUS SELECIONADO */
+
+.filme-assistido[aria-pressed="true"] {
+    background: linear-gradient(135deg, #176b56, #218c70);
+    border: 1px solid #65f0c1;
+    color: #ffffff;
+
+    box-shadow:
+        0 0 0 2px #54d6ad40,
+        0 0 15px #54d6ad70,
+        inset 0 0 10px #54d6ad25;
+
+    transform: translateY(-2px);
+}
+
+.filme-nao-assistido[aria-pressed="true"] {
+    background: linear-gradient(135deg, #783447, #a83b50);
+    border: 1px solid #ff8294;
+    color: #ffffff;
+
+    box-shadow:
+        0 0 0 2px #ff718440,
+        0 0 15px #ff718470,
+        inset 0 0 10px #ff718425;
+
+    transform: translateY(-2px);
+}
+
+
+/* BOTÃO ADICIONAR */
+
+.fomulario-film > button[type="submit"] {
+    width: 100%;
+    min-height: 48px;
+
+    margin-top: 15px;
+
+    background: linear-gradient(100deg, #5265ed, #7965f7);
+    color: #ffffff;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 15px;
+    font-weight: 600;
+    font-family: inherit;
+
+    cursor: pointer;
+    transition: filter 0.2s, transform 0.2s;
+}
+
+.fomulario-film > button[type="submit"]:hover {
+    filter: brightness(1.12);
+}
+
+.fomulario-film > button[type="submit"]:active {
+    transform: scale(0.98);
+}
 
 /* ITENS ATIVIDADE */
 
@@ -411,7 +640,7 @@ header .cab-fixed {
     top: 0;
     left: 0;
     width: calc(100% - 32px);
-    z-index: 9998;
+    z-index: 9996;
     height: 52px;
 }
 
@@ -556,6 +785,7 @@ main .area-de-pesquisa input::placeholder {
     justify-content: center;
     font-size: 0.9rem;
     color: var(--cor-clara);
+    cursor: pointer;
 }
 
 .gerenciamento #adicionar span {
@@ -832,8 +1062,6 @@ PARA DESKTOP
     background-color: #fa22224d;
 }
 
-
-
 /* FOOTER */
 
 
@@ -1038,10 +1266,14 @@ footer p {
     display: none;
 }
 
+.controle-grid {
+    grid-template-columns: 1fr;
+}
+
 .horizontal {
     display: flex;
     align-items: flex-start;
-    gap: var(--espacamento-interno-base);
+    gap: var(--medida-maxima);
 }
 
 .horizontal img {
@@ -1091,10 +1323,6 @@ footer p {
     display: flex;
 }
 
-.controle-grid {
-    grid-template-columns: repeat(auto-fit, minmax(376px, 1fr));
-}
-
 .espacamento {
     margin: var(--espacamento-externo-base-pert) 0px;
 }
@@ -1105,6 +1333,10 @@ footer p {
 
 .catalogo-filmes article.desativar {
     display: none;
+}
+
+section.grid-unico {
+    grid-template-columns: 1fr;
 }
 
 
@@ -1137,9 +1369,23 @@ footer p {
         transform: translateX(0px);
         opacity: 1;
     }
-    
+
     to {
         transform: translateX(-300px);
         opacity: 0.4;
+    }
+}
+
+/* RESPONSIVIDADE */
+
+@media (min-width: 600px) {
+    .catalogo-filmes {
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+}
+
+@media (min-width: 500px) {
+    .controle-grid {
+        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
     }
 }
