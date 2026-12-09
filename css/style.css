@@ -157,6 +157,24 @@ button,
     margin: 14px 0;
 }
 
+button {
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        transform 0.2s ease,
+        box-shadow 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+
+
 
 
 /* ÁREA DE INFO PESSOAIS */
@@ -333,17 +351,36 @@ body.bloquear-scroll {
     overflow: hidden;
 }
 
+#nome-filme {
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        background-color 0.3s ease,
+        border-radius 0.3s ease,
+        scale 0.3s ease;
+}
+
+#nome-filme:focus {
+    outline: none;
+    border-color: var(--destaque);
+    box-shadow: 0 0 0 3px rgba(103, 118, 247, 0.2);
+    transform: translateX(-12px) scaleX(1.14);
+    border-radius: var(--radius-base);
+    padding-left: 30px;
+}
 
 
 
 /* ÁREA DE ADICIONAR FILMES */
+
+
 
 .adicionar-film {
     background-image: linear-gradient(58deg, #192233, #263653 50%, #192233);
 
     width: 88vw;
     max-width: 480px;
-    max-height: 90dvh;
+    max-height: 94dvh;
     overflow-y: auto;
 
     border: 1px solid #34435f;
@@ -354,6 +391,14 @@ body.bloquear-scroll {
     left: 50%;
     transform: translate(-50%, -50%);
     z-index: 9998;
+}
+
+.adicionar-film::-webkit-scrollbar {
+    display: none;
+}
+
+.adicionar-film:not(.desativar) {
+    animation: aparecerModal 0.4s ease-out both;
 }
 
 /* CONTEÚDO PRINCIPAL */
@@ -378,10 +423,13 @@ body.bloquear-scroll {
 
     cursor: pointer;
     transition: color 0.2s;
+
+    transform: translateY(12px);
 }
 
 .sair-add:hover {
     color: #ffffff;
+    transform: translateY(12px);
 }
 
 /* TÍTULO */
@@ -392,6 +440,80 @@ body.bloquear-scroll {
     font-weight: 600;
 
     margin: 5px 30px 28px 0;
+}
+
+/* IMAGEM */
+
+.adicionar-film .imagem {
+    height: 228px;
+    width: 100%;
+    background-color: #8cccfb;
+    border-radius: var(--radius-base);
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+    border: 1px solid #a9d9fc;
+}
+
+.adicionar-film .imagem::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border: 1px solid #ffffff55;
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 25px #ffffff15,
+        0 0 0 50px #ffffff10;
+}
+
+.imagem-conteudo {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    gap: 9px;
+    padding: 15px;
+}
+
+.imagem-conteudo i {
+    font-size: 35px;
+    color: #192c48;
+    margin-bottom: 3px;
+}
+
+.imagem-conteudo h3 {
+    color: #192c48;
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.imagem-conteudo p {
+    color: #304c6d;
+    font-size: 12px;
+    margin: 0;
+}
+
+.imagem-conteudo span {
+    background-color: #192c48;
+    color: #ffffff;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+
+    padding: 7px 12px;
+    border-radius: 20px;
+    margin-top: 5px;
 }
 
 /* FORMULÁRIO */
@@ -470,7 +592,8 @@ body.bloquear-scroll {
     font-size: 13px;
     font-weight: 500;
 
-    transition: background 0.2s, border-color 0.2s;
+    transition: background 0.5s, border-color 0.3s;
+    transition-delay: 0.01s;
 }
 
 .filme-assistido {
@@ -530,7 +653,7 @@ body.bloquear-scroll {
 
 /* BOTÃO ADICIONAR */
 
-.fomulario-film > button[type="submit"] {
+.fomulario-film>button[type="submit"] {
     width: 100%;
     min-height: 48px;
 
@@ -550,13 +673,15 @@ body.bloquear-scroll {
     transition: filter 0.2s, transform 0.2s;
 }
 
-.fomulario-film > button[type="submit"]:hover {
+.fomulario-film>button[type="submit"]:hover {
     filter: brightness(1.12);
 }
 
-.fomulario-film > button[type="submit"]:active {
+.fomulario-film>button[type="submit"]:active {
     transform: scale(0.98);
 }
+
+
 
 /* ITENS ATIVIDADE */
 
@@ -738,7 +863,6 @@ main .apresentacao p {
 
 main .area-de-pesquisa label {
     margin-right: 9px;
-
 }
 
 main .informacoes-form .area-de-pesquisa {
@@ -894,6 +1018,14 @@ PARA DESKTOP
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: var(--espacamento-externo-base-pert);
+}
+
+.catalogo-filmes article {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+    animation: aparecerResultado 0.3s ease both;
 }
 
 .catalogo-filmes img {
@@ -1373,6 +1505,42 @@ section.grid-unico {
     to {
         transform: translateX(-300px);
         opacity: 0.4;
+    }
+}
+
+@keyframes aparecerModal {
+    from {
+        opacity: 0;
+        scale: 0.96;
+    }
+
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+@keyframes fecharModal {
+    from {
+        opacity: 1;
+        scale: 1;
+    }
+
+    to {
+        opacity: 0;
+        scale: 0.96;
+    }
+}
+
+@keyframes aparecerResultado {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 

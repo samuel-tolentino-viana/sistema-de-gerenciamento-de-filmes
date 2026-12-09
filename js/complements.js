@@ -10,10 +10,11 @@ const botoesNota = document.querySelectorAll('.fixed .escolha-notas button');
 const generos = document.querySelectorAll('#genero-do-filme option');
 const opcoesSatatus = document.querySelectorAll('#status option');
 
+
+
 enviar.addEventListener('click', () => {
     const nomeDigitado = document.getElementById('nome');
     const nomeUsual = nomeDigitado.value.trim();
-
 
     if (nomeUsual.length >= 3) {
         selecionar();
@@ -35,6 +36,8 @@ enviar.addEventListener('click', () => {
 
 });
 
+
+
 botoesGenero[0].classList.add('bnt-selecionado');
 
 for (let botaoGeneroClicado of botoesGenero) {
@@ -50,6 +53,8 @@ for (let botaoNotaClicado of botoesNota) {
         alterarSelecao(botoesNota, botaoNotaClicado);
     });
 }
+
+
 
 function alterarSelecao(botoes, botoesClicado) {
     for (let removeClass of botoes) {
@@ -89,6 +94,8 @@ function limparBox() {
     overlay.classList.add('desativar');
     corp.classList.remove('bloquear-scroll');
 };
+
+
 
 const botao = document.querySelector('.bg-click');
 const sairBarra = document.querySelector('.sair');

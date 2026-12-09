@@ -180,10 +180,10 @@
                     <div class="info-new-film">
                         <span>Em breve nos cinemas!!</span>
                         <div class="filme-acoes">
-                            <button type="button">
+                            <button class="info" type="button">
                                 <i class="fa-solid fa-circle-info"></i>
                             </button>
-                            <button type="button">
+                            <button class="editar" type="button">
                                 <i class="fa-solid fa-pen"></i>
                             </button>
                             <button class="delete" type="button">
@@ -319,72 +319,81 @@
         </div>
     </div>
 
-    
-<div class="adicionar-film desativar">
-    <div class="infomacoes-filme">
 
-        <button type="button" class="sair-add" aria-label="Fechar formulário">
-            <i class="fa-solid fa-x"></i>
-        </button>
+    <div class="adicionar-film desativar">
+        <div class="infomacoes-filme">
 
-        <h2>Adicionar filme ou série</h2>
+            <button type="button" class="sair-add" aria-label="Fechar formulário">
+                <i class="fa-solid fa-x"></i>
+            </button>
 
-        <form class="fomulario-film">
+            <h2>Adicionar filme, série ou anime</h2>
 
-            <label for="nome-filme">Nome:</label>
-            <input
-                type="text"
-                name="film-name"
-                id="nome-filme-add"
-                autocomplete="off"
-                placeholder="Filme, Série ou Anime"
-                required
-            >
+            <form class="fomulario-film">
 
-            <label for="filme-categoria">Gênero:</label>
-            <select name="categoria-film" id="filme-categoria" required>
-                <option value="" disabled selected>Selecione um gênero</option>
-                <option value="terror">Terror</option>
-                <option value="acao">Ação</option>
-                <option value="comedia">Comédia</option>
-                <option value="drama">Drama</option>
-                <option value="aventura">Aventura</option>
-                <option value="fantasia">Fantasia</option>
-                <option value="ficcao-cientifica">Ficção científica</option>
-                <option value="romance">Romance</option>
-                <option value="shounen">Shounen</option>
-                <option value="fantasia-sombria">Fantasia sombria</option>
-            </select>
+                <label>Imagem do filme:</label>
 
-            <label for="nota-filme">Nota pessoal:</label>
-            <input
-                type="number"
-                name="film-nota"
-                id="nota-filme"
-                value="5"
-                min="0"
-                max="10"
-                step="0.1"
-            >
+                <div class="imagem">
+                    <div class="imagem-conteudo">
+                        <i class="fa-regular fa-image"></i>
 
-            <div class="escolha-estado-film">
+                        <h3>Prévia da imagem</h3>
 
-                <button type="button" class="filme-assistido" data-status="assistido" aria-pressed="false">
-                    <p>Assistido</p>
-                </button>
+                        <p>O espaço do pôster está sendo preparado.</p>
 
-                <button type="button" class="filme-nao-assistido" data-status="nao-assistido" aria-pressed="false">
-                    <p>Não assistido</p>
-                </button>
+                        <span>EM DESENVOLVIMENTO</span>
+                    </div>
+                </div>
 
-            </div>
+                <label for="nome-filme">Nome:</label>
+                <input type="text" name="film-name" id="nome-filme-add" autocomplete="off"
+                    placeholder="Filme, Série ou Anime" required>
 
-            <button type="submit" id="adicionar-filme">Adicionar</button>
+                <label for="conteudo">Conteúdo: </label>
+                <select name="content" id="conteudo" required>
+                    <option value="" disabled selected>Selecione o tipo de conteúdo</option>
+                    <option value="filme">Filme</option>
+                    <option value="serie">Série</option>
+                    <option value="anime">Anime</option>
+                </select>
 
-        </form>
+                <label for="filme-categoria">Gênero:</label>
+                <select name="categoria-film" id="filme-categoria" required>
+                    <option value="" disabled selected>Selecione um gênero</option>
+                    <option value="terror">Terror</option>
+                    <option value="acao">Ação</option>
+                    <option value="comedia">Comédia</option>
+                    <option value="drama">Drama</option>
+                    <option value="aventura">Aventura</option>
+                    <option value="fantasia">Fantasia</option>
+                    <option value="ficcao-cientifica">Ficção científica</option>
+                    <option value="romance">Romance</option>
+                    <option value="shounen">Shounen</option>
+                    <option value="fantasia-sombria">Fantasia sombria</option>
+                </select>
 
+                <label for="nota-filme">Nota pessoal:</label>
+                <input type="number" name="film-nota" id="nota-filme" value="5" min="0" max="10" step="0.1">
+
+                <div class="escolha-estado-film">
+
+                    <button type="button" class="filme-assistido conteudo-assistidos" data-status="assistido"
+                        aria-pressed="true">
+                        <p>Assistido</p>
+                    </button>
+
+                    <button type="button" class="filme-nao-assistido" data-status="nao-assistido" aria-pressed="false">
+                        <p>Não assistido</p>
+                    </button>
+
+                </div>
+
+                <button type="submit" id="adicionar-filme">Adicionar</button>
+
+            </form>
+
+        </div>
     </div>
-</div>
 
 
     <script src="js/cards.js" defer></script>
